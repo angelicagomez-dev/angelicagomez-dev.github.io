@@ -165,6 +165,11 @@
   };
 
 
+  const CV_FILES = {
+    en: 'files/Angelica_Gomez_CV.pdf',
+    es: 'files/Angelica_Gomez_Hoja_de_Vida.pdf'
+  };
+
   const NO_TRANSLATE = '.mbtn,.lng,#tw,#scrub,#lt,#lName,#lDesc,#list,#ldn,#rtxt,#tmq,#tmn,#tmr,#tmi,.card,script,style,noscript';
 
 
@@ -794,6 +799,7 @@
     translateTextNodes(target);
     byId('rtxt').innerHTML = target === 'es' ? 'Sobre<br>mí' : 'About<br>me';
     buildScrub(target === 'es' ? SCRUB_ES : SCRUB_EN);
+    $$('a[data-cv]').forEach((link) => { link.href = CV_FILES[target]; });
     buildTalkTitle(target === 'es' ? 'Hablemos' : 'Let’s talk');
     resetTyper();
     refreshProjectTexts();
