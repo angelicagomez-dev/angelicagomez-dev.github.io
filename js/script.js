@@ -87,7 +87,7 @@
     "Work": "Trabajo",
     "Contact": "Contacto",
 
-    "Web developer with 6+ years turning designs into fast, maintainable WordPress and Shopify sites.": "Desarrolladora web con más de 6 años convirtiendo diseños en sitios WordPress y Shopify rápidos y fáciles de mantener.",
+    "Web developer with 7+ years turning designs into fast, maintainable WordPress and Shopify sites.": "Desarrolladora web con más de 7 años convirtiendo diseños en sitios WordPress y Shopify rápidos y fáciles de mantener.",
     "I build": "Desarrollo",
     "See my work": "Ver mi trabajo",
     "Download CV": "Descargar CV",
@@ -361,8 +361,8 @@
 
   
   const scrubEl = byId('scrub');
-  const SCRUB_EN = scrubEl.textContent;       
-  const SCRUB_ES = 'Convierto diseños y requerimientos de negocio en sitios web responsivos y fáciles de mantener. Seis años en una misma agencia, más de 50 proyectos en educación, inmobiliaria, salud, e-commerce y más, desde el primer diseño hasta el mantenimiento a largo plazo.';
+  const SCRUB_EN = scrubEl.textContent.replace(/\s+/g, ' ').trim();       
+  const SCRUB_ES = 'Convierto diseños y requerimientos de negocio en sitios web responsivos y fáciles de mantener. Casi siete años en una misma agencia, más de 50 proyectos en educación, inmobiliaria, salud, e-commerce y más, desde el primer diseño hasta el mantenimiento a largo plazo.';
   function buildScrub(text) {   
     scrubEl.innerHTML = text.split(' ').map((w) => '<span>' + w + '</span>').join(' ');
   }
@@ -782,9 +782,10 @@
     while ((n = walker.nextNode())) nodes.push(n);
     nodes.forEach((node) => {
       if (!originals.has(node)) originals.set(node, node.nodeValue);   
-      const original = originals.get(node), key = original.trim();
+      const original = originals.get(node), raw = original.trim();
+      const key = raw.replace(/\s+/g, ' ');   // el HTML parte frases en varias líneas; las claves de ES van en una
       const es = target === 'es' ? ES[key] : null;
-      node.nodeValue = es ? original.replace(key, es) : original;
+      node.nodeValue = es ? original.replace(raw, es) : original;
     });
   }
   function applyLang(target) {
